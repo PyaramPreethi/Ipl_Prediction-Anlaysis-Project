@@ -1,3 +1,4 @@
+from anyio import Path
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -5,6 +6,7 @@ import joblib
 import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
+
 
 # =====================================
 # PAGE CONFIG
@@ -34,13 +36,16 @@ def load_model():
 
 model = load_model()
 
-# =====================================
+# ===============================
 # LOAD DATA
-# =====================================
+# ===============================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 @st.cache_data
 def load_dataset():
-    return pd.read_csv("outputs/final_dataset.csv")
+    data_path = BASE_DIR / "outputs" / "final_dataset.csv"
+    return pd.read_csv(data_path)
 
 df = load_dataset()
 
