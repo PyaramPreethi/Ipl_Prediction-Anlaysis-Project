@@ -1,0 +1,4 @@
+venv/
+data/IPL.csv
+outputs/cleaned_data.csv
+*.csv
